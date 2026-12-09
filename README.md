@@ -27,7 +27,7 @@ CheckMate Arena is a React/Vite chess client with an Express, MongoDB, and Socke
    npm run dev
    ```
 
-The frontend runs on `http://localhost:5173` and the API/socket server defaults to `http://localhost:5000`.
+The frontend runs on `http://localhost:5173` and the API/socket server defaults to `http://localhost:5000`. During local development, Vite proxies `/api` requests to the backend, so the browser does not need to make cross-origin API requests.
 
 ## Production deployment
 

@@ -15,14 +15,26 @@ dotenv.config();
 const app = express();
 const httpServer = http.createServer(app);
 
-const CLIENT_URLS = (process.env.CLIENT_URL || "")
-  .split(",")
-  .map((url) => url.trim())
-  .filter(Boolean);
+const CLIENT_URLS = [
+  ...new Set([
+    ...(process.env.CLIENT_URL || "")
+      .split(",")
+      .map((url) => url.trim())
+      .filter(Boolean),
+    "http://localhost:5173",
+  ]),
+];
 
 const corsOptions = {
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
   origin(origin, callback) {
-    if (!origin || CLIENT_URLS.includes(origin)) {
+    if (
+      !origin ||
+      CLIENT_URLS.includes(origin) ||
+      /^https:\/\/.*\.vercel\.app$/.test(origin)
+    ) {
       return callback(null, true);
     }
 
@@ -31,6 +43,7 @@ const corsOptions = {
 };
 
 // Express middleware
+app.options(/.*/, cors(corsOptions));
 app.use(cors(corsOptions));
 
 app.use(express.json());
@@ -48,10 +61,7 @@ app.get("/", (req, res) => {
 
 // Socket.IO setup
 const io = new Server(httpServer, {
-  cors: {
-    origin: CLIENT_URLS,
-    methods: ["GET", "POST"],
-  },
+  cors: corsOptions,
 });
 
 // Authenticate every socket connection
@@ -97,10 +107,6 @@ const startServer = async () => {
 
   if (process.env.JWT_SECRET.length < 32) {
     throw new Error("JWT_SECRET must contain at least 32 characters");
-  }
-
-  if (CLIENT_URLS.length === 0) {
-    throw new Error("CLIENT_URL must contain at least one allowed origin");
   }
 
   await connectDB();

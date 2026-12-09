@@ -1,9 +1,8 @@
-const API_URL = `${(
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/+$/, "")}/api/auth`;
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+const AUTH_URL = `${API_URL}/api/auth`;
 
 export const registerUser = async (userData) => {
-  const response = await fetch(`${API_URL}/register`, {
+  const response = await fetch(`${AUTH_URL}/register`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -21,7 +20,7 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (credentials) => {
-  const response = await fetch(`${API_URL}/login`, {
+  const response = await fetch(`${AUTH_URL}/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -39,7 +38,7 @@ export const loginUser = async (credentials) => {
 };
 
 export const getUserProfile = async (token) => {
-  const response = await fetch(`${API_URL}/profile`, {
+  const response = await fetch(`${AUTH_URL}/profile`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
