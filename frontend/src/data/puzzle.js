@@ -1,0 +1,36 @@
+
+export const puzzles = [
+  {
+    id: 1,
+    title: "Opening Challenge",
+    difficulty: "Easy",
+    category: "Opening",
+    description: "Find a strong first move for White.",
+    fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    solution: ["e4"],
+    hint: "Control the center of the board.",
+    points: 10,
+  },
+  {
+    id: 2,
+    title: "Develop Your Pieces",
+    difficulty: "Easy",
+    category: "Opening",
+    description: "Find a good developing move.",
+    fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    solution: ["e5"],
+    hint: "Challenge White's central pawn.",
+    points: 10,
+  },
+  {
+    id: 3,
+    title: "Knight Development",
+    difficulty: "Medium",
+    category: "Opening",
+    description: "Develop your knight toward the center.",
+    fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    solution: ["Nf3"],
+    hint: "Move the kingside knight.",
+    points: 20,
+  },
+];

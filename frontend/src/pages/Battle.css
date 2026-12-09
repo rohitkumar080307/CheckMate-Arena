@@ -1,0 +1,223 @@
+
+.battle-page {
+  min-height: 100vh;
+  background: #101014;
+  color: #f5f5f5;
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.battle-header {
+  text-align: center;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.battle-header h1 {
+  color: #e9b949;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.battle-header p {
+  color: #aaa;
+}
+
+.connection {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.online {
+  color: #35cf83;
+}
+
+.offline {
+  color: #ff6565;
+}
+
+.battle-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.room-panel {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 30px;
+  border: 1px solid #35353d;
+  border-radius: 15px;
+  background: #1a1a21;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.room-panel h2 {
+  text-align: center;
+  color: #e9b949;
+}
+
+.room-panel input {
+  padding: 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #101014;
+  color: white;
+  font-size: 15px;
+}
+
+.room-panel button,
+.room-info button {
+  padding: 13px;
+  background: #e9b949;
+  color: #171717;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.room-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.room-divider {
+  text-align: center;
+  color: #888;
+}
+
+.room-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 18px;
+  background: #1a1a21;
+  border: 1px solid #35353d;
+  border-radius: 12px;
+}
+
+.room-info h3 {
+  color: #e9b949;
+  letter-spacing: 2px;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 650px) minmax(200px, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.chess-area {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.board-wrapper {
+  width: 100%;
+  margin: 12px auto;
+}
+
+.player-card {
+  background: #1c1c24;
+  padding: 15px;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #35353d;
+}
+
+.player-card strong {
+  color: #e9b949;
+}
+
+.game-status {
+  text-align: center;
+  margin: 18px 0;
+  padding: 14px;
+  background: #25252e;
+  border-radius: 8px;
+  color: #e9b949;
+}
+
+.move-panel {
+  background: #1c1c24;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #35353d;
+  min-height: 250px;
+}
+
+.move-panel h2 {
+  color: #e9b949;
+  margin-top: 0;
+}
+
+.move-panel ol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-left: 25px;
+}
+
+.resign-button,
+.leave-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.resign-button {
+  background: #c94b4b;
+  color: white;
+}
+
+.leave-button {
+  background: #383842;
+  color: white;
+}
+
+.battle-message,
+.battle-error {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.battle-message {
+  color: #35cf83;
+}
+
+.battle-error {
+  color: #ff6565;
+}
+
+@media (max-width: 750px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .move-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .battle-header h1 {
+    font-size: 25px;
+  }
+
+  .room-info {
+    flex-direction: column;
+  }
+}

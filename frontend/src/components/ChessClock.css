@@ -1,0 +1,31 @@
+
+.chess-clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  margin: 10px 0;
+  background: #24242d;
+  border: 2px solid #41414d;
+  border-radius: 10px;
+  color: white;
+}
+
+.clock-player {
+  font-size: 14px;
+  color: #c5c5c5;
+}
+
+.chess-clock strong {
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.active-clock {
+  border-color: #e9b949;
+  background: #34302a;
+}
+
+.active-clock strong {
+  color: #e9b949;
+}
